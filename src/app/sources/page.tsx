@@ -62,8 +62,3 @@ export default async function SourcesPage() {
     </div>
   );
 }
-
-type L = { ru: string; en: string; kk?: string };
-function pickLocal(x: L, loc: ReturnType<typeof normalizeLocale>) {
-  return pick(x, loc);
-}
