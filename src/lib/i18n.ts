@@ -62,6 +62,7 @@ type Dict = {
     probableLinks: string;
     graphLegend: string;
     coordinates: string;
+    locations: string;
     country: string;
     year: string;
     period: string;
