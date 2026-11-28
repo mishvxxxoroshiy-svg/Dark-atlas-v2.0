@@ -9,7 +9,7 @@ export const LOCALES: { id: Locale; label: string; short: string }[] = [
 type Dict = {
   // nav / layout
   brandTagline: string;
-  nav: { atlas: string; archive: string; investigations: string; community: string; ai: string; sources: string; admin: string };
+  nav: { atlas: string; archive: string; investigations: string; community: string; ai: string; sources: string; admin: string; graph: string };
   ui: {
     search: string;
     searchPlaceholder: string;
@@ -150,6 +150,7 @@ const ru: Dict = {
     ai: "AI",
     sources: "Источники",
     admin: "Админ",
+    graph: "Граф",
   },
   ui: {
     search: "Поиск",
@@ -290,6 +291,7 @@ const en: Dict = {
     ai: "AI",
     sources: "Sources",
     admin: "Admin",
+    graph: "Graph",
   },
   ui: {
     search: "Search",
@@ -430,6 +432,7 @@ const kk: Dict = {
     ai: "AI",
     sources: "Дереккөздер",
     admin: "Әкімші",
+    graph: "Граф",
   },
   ui: {
     search: "Іздеу",
