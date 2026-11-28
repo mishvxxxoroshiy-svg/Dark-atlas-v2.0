@@ -338,7 +338,7 @@ export const INVESTIGATIONS: Investigation[] = [
     status: "cold",
     period: "1888–1891",
     title: {
-      ru: "Уайтчепл:解剖 дела «Джека-потрошителя»",
+      ru: "Уайтчепл: анатомия дела «Джека-потрошителя»",
       en: "Whitechapel: anatomy of the Ripper file",
     },
     summary: {
