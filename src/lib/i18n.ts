@@ -30,6 +30,7 @@ type Dict = {
     readMore: string;
     readArticle: string;
     openDossier: string;
+    openCase: string;
     minutes: string;
     tags: string;
     language: string;
@@ -173,6 +174,7 @@ const ru: Dict = {
     readMore: "Подробнее",
     readArticle: "Читать материал",
     openDossier: "Открыть досье",
+    openCase: "Открыть дело",
     minutes: "мин чтения",
     tags: "Теги",
     language: "Язык",
@@ -315,6 +317,7 @@ const en: Dict = {
     readMore: "Read more",
     readArticle: "Read the article",
     openDossier: "Open dossier",
+    openCase: "Open case",
     minutes: "min read",
     tags: "Tags",
     language: "Language",
@@ -457,6 +460,7 @@ const kk: Dict = {
     readMore: "Толығырақ",
     readArticle: "Материалды оқу",
     openDossier: "Сақшаны ашу",
+    openCase: "Істі ашу",
     minutes: "мин оқу",
     tags: "Тегтер",
     language: "Тіл",
