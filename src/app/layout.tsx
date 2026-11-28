@@ -1,44 +1,63 @@
-import { cn } from "@/lib/utils";
-import { GeistMono } from "geist/font/mono";
-import { GeistSans } from "geist/font/sans";
-import type { Metadata } from "next";
-import { ThemeProvider } from "@/components/theme-provider";
-import site from "./site.json";
+import type { Metadata, Viewport } from "next";
+import { Oswald, Roboto_Condensed, Roboto_Mono } from "next/font/google";
+import { cookies } from "next/headers";
+import { normalizeLocale } from "@/lib/i18n";
+import { LocaleProvider } from "@/lib/locale-context";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
 import "./globals.css";
 
-// Site metadata lives in site.json so Studio can update it without touching
-// this file. The favicon and social image are separate files Next.js resolves
-// by convention (icon.*, opengraph-image.*), so they need no code here.
+const display = Oswald({
+  subsets: ["latin", "cyrillic"],
+  weight: ["500", "600", "700"],
+  variable: "--font-display",
+});
+
+const sans = Roboto_Condensed({
+  subsets: ["latin", "cyrillic"],
+  weight: ["300", "400", "700"],
+  variable: "--font-sans",
+});
+
+const mono = Roboto_Mono({
+  subsets: ["latin", "cyrillic"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
+});
+
 export const metadata: Metadata = {
-  // Absolute base for og:image; social crawlers reject relative URLs. Empty
-  // until the project is published, which Next.js treats as "no base".
-  ...(site.url ? { metadataBase: new URL(site.url) } : {}),
-  title: site.title,
-  description: site.description,
+  title: {
+    default: "DARK ATLAS — атлас неизвестного",
+    template: "%s — DARK ATLAS",
+  },
+  description:
+    "Интерактивная платформа расследований: карта мира, архив, досье, граф связей и внешние источники — с явным разделением фактов и версий.",
 };
 
-export default function RootLayout({
+export const viewport: Viewport = {
+  themeColor: "#0a0c10",
+};
+
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const cookieStore = await cookies();
+  const locale = normalizeLocale(cookieStore.get("da-locale")?.value);
+
   return (
-    <html lang="ru" suppressHydrationWarning>
+    <html lang={locale} suppressHydrationWarning>
       <body
-        className={cn(
-          "min-h-screen bg-background font-sans antialiased",
-          GeistSans.variable,
-          GeistMono.variable
-        )}
+        className={`${display.variable} ${sans.variable} ${mono.variable} min-h-screen bg-background font-sans antialiased`}
       >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          {children}
-        </ThemeProvider>
+        <LocaleProvider initialLocale={locale}>
+          <div className="flex min-h-screen flex-col">
+            <SiteHeader />
+            <main className="flex-1">{children}</main>
+            <SiteFooter />
+          </div>
+        </LocaleProvider>
       </body>
     </html>
   );
