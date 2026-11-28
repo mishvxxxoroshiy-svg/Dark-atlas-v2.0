@@ -17,7 +17,7 @@ export async function SiteHeader() {
     { href: "/atlas", label: nav.atlas },
     { href: "/investigations", label: nav.investigations },
     { href: "/archive", label: nav.archive },
-    { href: "/graph", label: nav.sources === "Дереккөздер" ? "Граф" : "Graph" },
+    { href: "/graph", label: nav.graph },
     { href: "/forum", label: nav.community },
     { href: "/ai", label: nav.ai },
   ];
