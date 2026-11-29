@@ -4,6 +4,7 @@ import { pick } from "@/lib/types";
 import { cookies } from "next/headers";
 import { SourcesExplorer } from "./sources-explorer";
 import { EXTERNAL_APIS } from "@/lib/external-apis";
+import type { Locale } from "@/lib/types";
 
 export const metadata: Metadata = {
   title: "Источники",
@@ -48,7 +49,7 @@ export default async function SourcesPage() {
               >
                 {api.name} ↗
               </a>
-              <span className="text-xs text-muted-foreground">{api.note[locale] ?? api.note.ru}</span>
+              <span className="text-xs text-muted-foreground">{api.note[locale as keyof typeof api.note] ?? api.note.ru}</span>
               <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground/60">
                 {api.license}
               </span>
