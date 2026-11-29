@@ -56,6 +56,15 @@ type Dict = {
     discussions: string;
     replies: string;
     reactions: string;
+    forumLead: string;
+    threadTitle: string;
+    threadBody: string;
+    reply: string;
+    replyPlaceholder: string;
+    emptyForum: string;
+    forumJoin: string;
+    openThread: string;
+    backToForum: string;
     report: string;
     save: string;
     saved: string;
@@ -210,6 +219,15 @@ const ru: Dict = {
     discussions: "Темы",
     replies: "Ответы",
     reactions: "Реакции",
+    forumLead: "Сообщество исследователей: обсуждайте досье, делитесь находками и указывайте источники.",
+    threadTitle: "Заголовок темы",
+    threadBody: "Сообщение",
+    reply: "Ответить",
+    replyPlaceholder: "Ваш ответ…",
+    emptyForum: "Пока нет тем — начните первую",
+    forumJoin: "Войдите, чтобы создавать темы и отвечать",
+    openThread: "Открыть тему",
+    backToForum: "Ко всем темам",
     report: "Жалоба",
     save: "В закладки",
     saved: "В закладках",
@@ -364,6 +382,15 @@ const en: Dict = {
     discussions: "Discussions",
     replies: "Replies",
     reactions: "Reactions",
+    forumLead: "A community of researchers: discuss dossiers, share findings and cite sources.",
+    threadTitle: "Thread title",
+    threadBody: "Message",
+    reply: "Reply",
+    replyPlaceholder: "Your reply…",
+    emptyForum: "No discussions yet — start the first one",
+    forumJoin: "Sign in to create threads and reply",
+    openThread: "Open thread",
+    backToForum: "Back to all threads",
     report: "Report",
     save: "Bookmark",
     saved: "Bookmarked",
@@ -518,6 +545,15 @@ const kk: Dict = {
     discussions: "Тақырыптар",
     replies: "Жауаптар",
     reactions: "Реакциялар",
+    forumLead: "Зерттеушілер қауымдастығы: сақшаларды талқылаңыз, табылдықтармен бөлісіңіз және дереккөздерді көрсетіңіз.",
+    threadTitle: "Тақырып атауы",
+    threadBody: "Хабарлама",
+    reply: "Жауап беру",
+    replyPlaceholder: "Сіздің жауабыңыз…",
+    emptyForum: "Әзірге тақырып жоқ — біріншісін бастаңыз",
+    forumJoin: "Тақырыптар мен жауаптар үшін кіріңіз",
+    openThread: "Тақырыпты ашу",
+    backToForum: "Барлық тақырыптарға",
     report: "Шағым",
     save: "Бөбелге",
     saved: "Сақталды",
