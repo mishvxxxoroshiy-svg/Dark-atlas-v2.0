@@ -31,6 +31,12 @@ type Dict = {
     readArticle: string;
     openDossier: string;
     openCase: string;
+    archiveLead: string;
+    casesLead: string;
+    countArticles: string;
+    caseActive: string;
+    caseCold: string;
+    caseResolved: string;
     minutes: string;
     tags: string;
     language: string;
@@ -175,6 +181,12 @@ const ru: Dict = {
     readArticle: "Читать материал",
     openDossier: "Открыть досье",
     openCase: "Открыть дело",
+    archiveLead: "Материалы архива: методология, разборы и эссе с указанием источников и уровня достоверности.",
+    casesLead: "Досье с разделением фактов, версий и противоречий. У каждой записи — уровень достоверности и источники.",
+    countArticles: "материалов",
+    caseActive: "Ведётся",
+    caseCold: "Охлаждено",
+    caseResolved: "Раскрыто",
     minutes: "мин чтения",
     tags: "Теги",
     language: "Язык",
@@ -250,6 +262,7 @@ const ru: Dict = {
     delete: "Удалить",
     pin: "Закрепить",
     locked: "Закрыто",
+    banned: "Заблокирован",
     bannedNote: "Аккаунт заблокирован.",
     memberSince: "С нами с",
     savedItems: "Закладки",
@@ -318,6 +331,12 @@ const en: Dict = {
     readArticle: "Read the article",
     openDossier: "Open dossier",
     openCase: "Open case",
+    archiveLead: "Archive materials: methodology, breakdowns and essays with sources and confidence levels.",
+    casesLead: "Dossiers separating facts, hypotheses and contradictions. Each record carries a confidence level and sources.",
+    countArticles: "articles",
+    caseActive: "Active",
+    caseCold: "Cold",
+    caseResolved: "Resolved",
     minutes: "min read",
     tags: "Tags",
     language: "Language",
@@ -393,6 +412,7 @@ const en: Dict = {
     delete: "Delete",
     pin: "Pin",
     locked: "Locked",
+    banned: "Banned",
     bannedNote: "This account is banned.",
     memberSince: "Member since",
     savedItems: "Bookmarks",
@@ -461,6 +481,12 @@ const kk: Dict = {
     readArticle: "Материалды оқу",
     openDossier: "Сақшаны ашу",
     openCase: "Істі ашу",
+    archiveLead: "Архив материалдары: әдістеме, талдаулар және эсселер, дереккөздер мен сенімділік деңгейімен.",
+    casesLead: "Фактілер, болжамдар мен қайшылықтар бөлінген сақшалар. Әр жазбада сенімділік деңгейі мен дереккөздер бар.",
+    countArticles: "материал",
+    caseActive: "Жүріп жатыр",
+    caseCold: "Суыган",
+    caseResolved: "Ашылған",
     minutes: "мин оқу",
     tags: "Тегтер",
     language: "Тіл",
@@ -536,6 +562,7 @@ const kk: Dict = {
     delete: "Жою",
     pin: "Жабыстыру",
     locked: "Жабық",
+    banned: "Бұғатталған",
     bannedNote: "Аккаунт жабылып тұр.",
     memberSince: "Азамат болған",
     savedItems: "Бөбелдер",
