@@ -44,7 +44,7 @@ export default async function AiPage() {
 
       <section className="mt-10 border-t border-border/60 pt-6">
         <h2 className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
-          {t.aiDisclaimer}
+          {t.aiProvider}
         </h2>
         <p className="mt-3 max-w-3xl text-xs leading-relaxed text-muted-foreground/80">
           {t.aiDisclaimer}
