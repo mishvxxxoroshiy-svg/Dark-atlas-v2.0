@@ -2,7 +2,7 @@ export interface ExternalApi {
   name: string;
   url: string;
   license: string;
-  note: { ru: string; en: string };
+  note: { ru: string; en: string; kk?: string };
 }
 
 /**
