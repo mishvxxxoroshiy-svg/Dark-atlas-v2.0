@@ -31,6 +31,12 @@ type Dict = {
     readArticle: string;
     openDossier: string;
     openCase: string;
+    archiveLead: string;
+    casesLead: string;
+    countArticles: string;
+    caseActive: string;
+    caseCold: string;
+    caseResolved: string;
     minutes: string;
     tags: string;
     language: string;
@@ -175,6 +181,12 @@ const ru: Dict = {
     readArticle: "Читать материал",
     openDossier: "Открыть досье",
     openCase: "Открыть дело",
+    archiveLead: "Материалы и эссе платформы: от методологии проверки до региональных историй.",
+    casesLead: "Расследования, где факты отделены от версий: у каждой версии — свой уровень достоверности.",
+    countArticles: "Материалов",
+    caseActive: "Ведётся",
+    caseCold: "Остывшее",
+    caseResolved: "Раскрыто",
     minutes: "мин чтения",
     tags: "Теги",
     language: "Язык",
@@ -250,6 +262,7 @@ const ru: Dict = {
     delete: "Удалить",
     pin: "Закрепить",
     locked: "Закрыто",
+    banned: "Заблокирован",
     bannedNote: "Аккаунт заблокирован.",
     memberSince: "С нами с",
     savedItems: "Закладки",
@@ -318,6 +331,12 @@ const en: Dict = {
     readArticle: "Read the article",
     openDossier: "Open dossier",
     openCase: "Open case",
+    archiveLead: "Essays and analyses from the platform: from verification methodology to regional histories.",
+    casesLead: "Investigations where facts are separated from theories; each theory carries its own confidence level.",
+    countArticles: "Articles",
+    caseActive: "Active",
+    caseCold: "Cold",
+    caseResolved: "Resolved",
     minutes: "min read",
     tags: "Tags",
     language: "Language",
@@ -393,6 +412,7 @@ const en: Dict = {
     delete: "Delete",
     pin: "Pin",
     locked: "Locked",
+    banned: "Banned",
     bannedNote: "This account is banned.",
     memberSince: "Member since",
     savedItems: "Bookmarks",
@@ -461,6 +481,12 @@ const kk: Dict = {
     readArticle: "Материалды оқу",
     openDossier: "Сақшаны ашу",
     openCase: "Істі ашу",
+    archiveLead: "Платформа материалдары: тексеру әдістемесінен өңір тарихына дейін.",
+    casesLead: "Тергеулер: фактілер нұсқалардан бөлек, әр нұсқаның сенімділік деңгейі бар.",
+    countArticles: "Материалдар",
+    caseActive: "Жүріп жатыр",
+    caseCold: "Сөнген",
+    caseResolved: "Ашылған",
     minutes: "мин оқу",
     tags: "Тегтер",
     language: "Тіл",
@@ -536,6 +562,7 @@ const kk: Dict = {
     delete: "Жою",
     pin: "Жабыстыру",
     locked: "Жабық",
+    banned: "Бұғатталған",
     bannedNote: "Аккаунт жабылып тұр.",
     memberSince: "Азамат болған",
     savedItems: "Бөбелдер",
