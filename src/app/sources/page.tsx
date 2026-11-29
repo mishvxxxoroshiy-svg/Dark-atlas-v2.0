@@ -48,7 +48,7 @@ export default async function SourcesPage() {
               >
                 {api.name} ↗
               </a>
-              <span className="text-xs text-muted-foreground">{api.note[locale] ?? api.note.ru}</span>
+              <span className="text-xs text-muted-foreground">{api.note[locale === "kk" ? "ru" : locale]}</span>
               <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted-foreground/60">
                 {api.license}
               </span>
