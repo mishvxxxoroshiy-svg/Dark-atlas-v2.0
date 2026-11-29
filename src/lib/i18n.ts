@@ -79,6 +79,10 @@ type Dict = {
     aiModules: string;
     aiOfflineNote: string;
     aiProvider: string;
+    moduleResearch: string;
+    moduleVerify: string;
+    moduleLinks: string;
+    autoProvider: string;
     aiNoKeys: string;
     aiError: string;
     externalSearch: string;
@@ -379,6 +383,10 @@ const en: Dict = {
     aiModules: "Modules",
     aiOfflineNote: "AI runs keyless: answers unavailable, the rest of the site works.",
     aiProvider: "Provider",
+    moduleResearch: "Research",
+    moduleVerify: "Fact check",
+    moduleLinks: "Links",
+    autoProvider: "Automatic",
     aiNoKeys: "AI provider keys are not configured. Add them to server environment variables (.env) — see the AI journal.",
     aiError: "The provider returned an error. Try another provider or retry later.",
     externalSearch: "External sources",
