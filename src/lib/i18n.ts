@@ -68,6 +68,17 @@ type Dict = {
     confirmedLinks: string;
     probableLinks: string;
     graphLegend: string;
+    graphLead: string;
+    connections: string;
+    probableShort: string;
+    selectHint: string;
+    kindPerson: string;
+    kindOrg: string;
+    kindPlace: string;
+    kindEvent: string;
+    kindDocument: string;
+    kindInvestigation: string;
+    kindLocation: string;
     coordinates: string;
     locations: string;
     country: string;
@@ -218,6 +229,17 @@ const ru: Dict = {
     confirmedLinks: "Подтверждённые связи",
     probableLinks: "Предположительные связи",
     graphLegend: "Пунктир — предположение, сплошная — документированная связь",
+    graphLead: "Взаимосвязи между людьми, организациями, местами и документами наших дел.",
+    connections: "Связи",
+    probableShort: "Предположительно",
+    selectHint: "Выберите узел, чтобы увидеть его связи и описание.",
+    kindPerson: "Персона",
+    kindOrg: "Организация",
+    kindPlace: "Место",
+    kindEvent: "Событие",
+    kindDocument: "Документ",
+    kindInvestigation: "Расследование",
+    kindLocation: "Локация",
     coordinates: "Координаты",
     locations: "Места",
     country: "Страна",
@@ -368,6 +390,17 @@ const en: Dict = {
     confirmedLinks: "Confirmed links",
     probableLinks: "Probable links",
     graphLegend: "Dashed — probable, solid — documented link",
+    graphLead: "Relationships between people, organizations, places and documents across our cases.",
+    connections: "Connections",
+    probableShort: "Probable",
+    selectHint: "Select a node to see its connections and description.",
+    kindPerson: "Person",
+    kindOrg: "Organization",
+    kindPlace: "Place",
+    kindEvent: "Event",
+    kindDocument: "Document",
+    kindInvestigation: "Investigation",
+    kindLocation: "Location",
     coordinates: "Coordinates",
     locations: "Places",
     country: "Country",
@@ -518,6 +551,17 @@ const kk: Dict = {
     confirmedLinks: "Расталған байланыстар",
     probableLinks: "Болжамды байланыстар",
     graphLegend: "Үзік сызық — болжам, тұтас — құжатталған байланыс",
+    graphLead: "Істеріміздегі адамдар, ұйымдар, орындар мен құжаттар арасындағы байланыстар.",
+    connections: "Байланыстар",
+    probableShort: "Болжамды",
+    selectHint: "Байланыстар мен сипаттаманы көру үшін түйінді таңдаңыз.",
+    kindPerson: "Тұлға",
+    kindOrg: "Ұйым",
+    kindPlace: "Орын",
+    kindEvent: "Оқиға",
+    kindDocument: "Құжат",
+    kindInvestigation: "Тергеу",
+    kindLocation: "Локация",
     coordinates: "Координаттар",
     locations: "Орындар",
     country: "Ел",
