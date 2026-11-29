@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ARTICLES } from "@/lib/articles";
+import { INVESTIGATIONS } from "@/lib/investigations";
 import { CONFIDENCE_STYLE, getCategory } from "@/lib/categories";
 import { LOCATION_BY_ID } from "@/lib/locations";
 import { dict, normalizeLocale } from "@/lib/i18n";
@@ -189,5 +190,4 @@ function RelatedCase({
   );
 }
 
-import { INVESTIGATIONS } from "@/lib/investigations";
 const INVESTIGATIONS_INDEX = new Map(INVESTIGATIONS.map((i) => [i.id, i]));
