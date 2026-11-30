@@ -50,6 +50,18 @@ type Dict = {
     discussions: string;
     replies: string;
     reactions: string;
+    forumLead: string;
+    threadTitle: string;
+    threadBody: string;
+    writeReply: string;
+    reply: string;
+    threadEmpty: string;
+    authRequired: string;
+    reportReason: string;
+    confirmDelete: string;
+    unpin: string;
+    unlock: string;
+    threadLocked: string;
     report: string;
     save: string;
     saved: string;
@@ -59,9 +71,28 @@ type Dict = {
     role: string;
     backToArchive: string;
     backToInvestigations: string;
+    archiveLead: string;
+    countArticles: string;
+    casesLead: string;
+    caseActive: string;
+    caseCold: string;
+    caseResolved: string;
     confirmedLinks: string;
     probableLinks: string;
     graphLegend: string;
+    graphLead: string;
+    graphSelectNode: string;
+    connections: string;
+    linkedCases: string;
+    linkConfirmed: string;
+    linkProbable: string;
+    kindPerson: string;
+    kindOrg: string;
+    kindPlace: string;
+    kindEvent: string;
+    kindDocument: string;
+    kindInvestigation: string;
+    kindLocation: string;
     coordinates: string;
     locations: string;
     country: string;
@@ -75,6 +106,9 @@ type Dict = {
     aiProvider: string;
     aiNoKeys: string;
     aiError: string;
+    aiConfigured: string;
+    aiNotConfigured: string;
+    aiBadQuestion: string;
     externalSearch: string;
     searchWikipedia: string;
     searchScholar: string;
@@ -194,6 +228,18 @@ const ru: Dict = {
     discussions: "Темы",
     replies: "Ответы",
     reactions: "Реакции",
+    forumLead: "Форум платформы: обсуждение дел, версий и источников. Факты — отдельно от легенд.",
+    threadTitle: "Заголовок темы",
+    threadBody: "Сообщение",
+    writeReply: "Ваш ответ",
+    reply: "Ответить",
+    threadEmpty: "Тем пока нет — начните первую",
+    authRequired: "Войдите, чтобы создавать темы и отвечать",
+    reportReason: "Причина жалобы",
+    confirmDelete: "Удалить безвозвратно?",
+    unpin: "Открепить",
+    unlock: "Открыть тему",
+    threadLocked: "Тема закрыта для новых ответов",
     report: "Жалоба",
     save: "В закладки",
     saved: "В закладках",
@@ -202,10 +248,29 @@ const ru: Dict = {
     status: "Статус",
     role: "Роль",
     backToArchive: "Назад в архив",
+    archiveLead: "Материалы и разборы платформы: каждый факт снабжён источником, каждая оценка — уровнем достоверности.",
+    countArticles: "Материалов",
+    casesLead: "Расследования, где факты отделены от версий, а каждая версия — от легенды.",
+    caseActive: "Ведётся",
+    caseCold: "Холодное",
+    caseResolved: "Раскрыто",
     backToInvestigations: "К расследованиям",
     confirmedLinks: "Подтверждённые связи",
     probableLinks: "Предположительные связи",
     graphLegend: "Пунктир — предположение, сплошная — документированная связь",
+    graphLead: "Сущности платформы и связи между ними: люди, организации, места и документы. Цвет — тип узла, стиль линии — статус связи.",
+    graphSelectNode: "Выберите узел на схеме, чтобы увидеть его связи и связанные дела.",
+    connections: "Связей",
+    linkedCases: "Связанные дела",
+    linkConfirmed: "подтверждено",
+    linkProbable: "предположительно",
+    kindPerson: "Персона",
+    kindOrg: "Организация",
+    kindPlace: "Место",
+    kindEvent: "Событие",
+    kindDocument: "Документ",
+    kindInvestigation: "Расследование",
+    kindLocation: "Точка на карте",
     coordinates: "Координаты",
     locations: "Места",
     country: "Страна",
@@ -219,6 +284,9 @@ const ru: Dict = {
     aiProvider: "Провайдер",
     aiNoKeys: "Ключи AI-провайдеров не настроены. Добавьте их в переменные окружения сервера (.env) — инструкция в AI-ДНЕВНИКЕ.",
     aiError: "Провайдер вернул ошибку. Попробуйте другого провайдера или повторите позже.",
+    aiConfigured: "Готов",
+    aiNotConfigured: "Нет ключа",
+    aiBadQuestion: "Уточните вопрос: от 4 до 2000 символов.",
     externalSearch: "Внешние источники",
     searchWikipedia: "Википедия",
     searchScholar: "Научные работы",
@@ -250,6 +318,7 @@ const ru: Dict = {
     delete: "Удалить",
     pin: "Закрепить",
     locked: "Закрыто",
+    banned: "Заблокирован",
     bannedNote: "Аккаунт заблокирован.",
     memberSince: "С нами с",
     savedItems: "Закладки",
@@ -337,6 +406,18 @@ const en: Dict = {
     discussions: "Discussions",
     replies: "Replies",
     reactions: "Reactions",
+    forumLead: "Platform forum: discuss cases, theories and sources. Facts kept apart from legend.",
+    threadTitle: "Thread title",
+    threadBody: "Message",
+    writeReply: "Your reply",
+    reply: "Reply",
+    threadEmpty: "No threads yet — start the first one",
+    authRequired: "Sign in to create threads and reply",
+    reportReason: "Reason for the report",
+    confirmDelete: "Delete permanently?",
+    unpin: "Unpin",
+    unlock: "Unlock thread",
+    threadLocked: "Thread is locked — new replies are disabled",
     report: "Report",
     save: "Bookmark",
     saved: "Bookmarked",
@@ -345,10 +426,29 @@ const en: Dict = {
     status: "Status",
     role: "Role",
     backToArchive: "Back to archive",
+    archiveLead: "Essays and breakdowns from the platform: every fact sourced, every claim graded.",
+    countArticles: "Articles",
+    casesLead: "Investigations where facts are separated from theories — and theories from legend.",
+    caseActive: "Active",
+    caseCold: "Cold",
+    caseResolved: "Resolved",
     backToInvestigations: "Back to investigations",
     confirmedLinks: "Confirmed links",
     probableLinks: "Probable links",
     graphLegend: "Dashed — probable, solid — documented link",
+    graphLead: "Platform entities and their links: people, organizations, places and documents. Color is the node type, line style is the evidential status.",
+    graphSelectNode: "Select a node on the diagram to see its connections and related cases.",
+    connections: "Connections",
+    linkedCases: "Related cases",
+    linkConfirmed: "confirmed",
+    linkProbable: "probable",
+    kindPerson: "Person",
+    kindOrg: "Organization",
+    kindPlace: "Place",
+    kindEvent: "Event",
+    kindDocument: "Document",
+    kindInvestigation: "Investigation",
+    kindLocation: "Map point",
     coordinates: "Coordinates",
     locations: "Places",
     country: "Country",
@@ -362,6 +462,9 @@ const en: Dict = {
     aiProvider: "Provider",
     aiNoKeys: "AI provider keys are not configured. Add them to server environment variables (.env) — see the AI journal.",
     aiError: "The provider returned an error. Try another provider or retry later.",
+    aiConfigured: "Ready",
+    aiNotConfigured: "No key",
+    aiBadQuestion: "Refine the question: 4 to 2000 characters.",
     externalSearch: "External sources",
     searchWikipedia: "Wikipedia",
     searchScholar: "Scholarly works",
@@ -393,6 +496,7 @@ const en: Dict = {
     delete: "Delete",
     pin: "Pin",
     locked: "Locked",
+    banned: "Banned",
     bannedNote: "This account is banned.",
     memberSince: "Member since",
     savedItems: "Bookmarks",
@@ -480,6 +584,18 @@ const kk: Dict = {
     discussions: "Тақырыптар",
     replies: "Жауаптар",
     reactions: "Реакциялар",
+    forumLead: "Платформа форумы: істер, нұсқалар және дереккөздер талқысы. Фактілер аңыздардан бөлек.",
+    threadTitle: "Тақырып атауы",
+    threadBody: "Хабарлама",
+    writeReply: "Сіздің жауабыңыз",
+    reply: "Жауап беру",
+    threadEmpty: "Әзірге тақырып жоқ — біріншісін бастаңыз",
+    authRequired: "Тақырыптар жасау және жауап беру үшін кіріңіз",
+    reportReason: "Шағым себебі",
+    confirmDelete: "Жазбаны қайтарымсыз жою керек пе?",
+    unpin: "Бекітуді алу",
+    unlock: "Тақырыпты ашу",
+    threadLocked: "Тақырып жабық — жаңа жауаптар жоқ",
     report: "Шағым",
     save: "Бөбелге",
     saved: "Сақталды",
@@ -488,10 +604,29 @@ const kk: Dict = {
     status: "Күй",
     role: "Рөл",
     backToArchive: "Мұрағатқа оралу",
+    archiveLead: "Платформаның материалдары мен талдаулары: әр факт дереккөзбен, әр баға дәлелдеме деңгейімен.",
+    countArticles: "Материалдар",
+    casesLead: "Факттар нұсқалардан бөлінген тергеулер.",
+    caseActive: "Жүріп жатыр",
+    caseCold: "Суық",
+    caseResolved: "Ашылған",
     backToInvestigations: "Тергеулерге",
     confirmedLinks: "Расталған байланыстар",
     probableLinks: "Болжамды байланыстар",
     graphLegend: "Үзік сызық — болжам, тұтас — құжатталған байланыс",
+    graphLead: "Платформа нысандары мен олардың байланыстары: адамдар, ұйымдар, орындар және құжаттар.",
+    graphSelectNode: "Байланыстары мен істерін көру үшін схемадан торап таңдаңыз.",
+    connections: "Байланыстар",
+    linkedCases: "Байланысты істер",
+    linkConfirmed: "расталды",
+    linkProbable: "болжамды",
+    kindPerson: "Тұлға",
+    kindOrg: "Ұйым",
+    kindPlace: "Орын",
+    kindEvent: "Оқиға",
+    kindDocument: "Құжат",
+    kindInvestigation: "Тергеу",
+    kindLocation: "Карта нүктесі",
     coordinates: "Координаттар",
     locations: "Орындар",
     country: "Ел",
@@ -505,6 +640,9 @@ const kk: Dict = {
     aiProvider: "Провайдер",
     aiNoKeys: "AI провайдер кілттері орнатылмаған. Оларды сервер орта айнымалыларына (.env) қосыңыз.",
     aiError: "Провайдер қате қайтарды. Басқа провайдерді таңдап көріңіз.",
+    aiConfigured: "Дайын",
+    aiNotConfigured: "Кілт жоқ",
+    aiBadQuestion: "Сұрақты нақтылаңыз: 4–2000 таңба.",
     externalSearch: "Сыртқы дереккөздер",
     searchWikipedia: "Уикипедия",
     searchScholar: "Ғылыми еңбектер",
@@ -536,6 +674,7 @@ const kk: Dict = {
     delete: "Жою",
     pin: "Жабыстыру",
     locked: "Жабық",
+    banned: "Бұғатталған",
     bannedNote: "Аккаунт жабылып тұр.",
     memberSince: "Азамат болған",
     savedItems: "Бөбелдер",
