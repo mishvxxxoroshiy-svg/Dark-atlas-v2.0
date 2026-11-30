@@ -17,6 +17,8 @@ export async function POST(request: Request) {
     ok: result.ok,
   };
   db().aiLog.push(logEntry);
+  if (db().aiLog.length > 200) db().aiLog.splice(0, db().aiLog.length - 200);
+  save();
 
   if (result.ok) {
     return NextResponse.json({ ok: true, provider: result.provider, answer: result.answer });
