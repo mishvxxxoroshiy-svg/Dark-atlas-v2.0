@@ -50,6 +50,18 @@ type Dict = {
     discussions: string;
     replies: string;
     reactions: string;
+    forumLead: string;
+    threadTitle: string;
+    threadBody: string;
+    writeReply: string;
+    reply: string;
+    threadEmpty: string;
+    authRequired: string;
+    reportReason: string;
+    confirmDelete: string;
+    unpin: string;
+    unlock: string;
+    threadLocked: string;
     report: string;
     save: string;
     saved: string;
@@ -216,6 +228,18 @@ const ru: Dict = {
     discussions: "Темы",
     replies: "Ответы",
     reactions: "Реакции",
+    forumLead: "Форум платформы: обсуждение дел, версий и источников. Факты — отдельно от легенд.",
+    threadTitle: "Заголовок темы",
+    threadBody: "Сообщение",
+    writeReply: "Ваш ответ",
+    reply: "Ответить",
+    threadEmpty: "Тем пока нет — начните первую",
+    authRequired: "Войдите, чтобы создавать темы и отвечать",
+    reportReason: "Причина жалобы",
+    confirmDelete: "Удалить безвозвратно?",
+    unpin: "Открепить",
+    unlock: "Открыть тему",
+    threadLocked: "Тема закрыта для новых ответов",
     report: "Жалоба",
     save: "В закладки",
     saved: "В закладках",
@@ -382,6 +406,18 @@ const en: Dict = {
     discussions: "Discussions",
     replies: "Replies",
     reactions: "Reactions",
+    forumLead: "Platform forum: discuss cases, theories and sources. Facts kept apart from legend.",
+    threadTitle: "Thread title",
+    threadBody: "Message",
+    writeReply: "Your reply",
+    reply: "Reply",
+    threadEmpty: "No threads yet — start the first one",
+    authRequired: "Sign in to create threads and reply",
+    reportReason: "Reason for the report",
+    confirmDelete: "Delete permanently?",
+    unpin: "Unpin",
+    unlock: "Unlock thread",
+    threadLocked: "Thread is locked — new replies are disabled",
     report: "Report",
     save: "Bookmark",
     saved: "Bookmarked",
@@ -548,6 +584,18 @@ const kk: Dict = {
     discussions: "Тақырыптар",
     replies: "Жауаптар",
     reactions: "Реакциялар",
+    forumLead: "Платформа форумы: істер, нұсқалар және дереккөздер талқысы. Фактілер аңыздардан бөлек.",
+    threadTitle: "Тақырып атауы",
+    threadBody: "Хабарлама",
+    writeReply: "Сіздің жауабыңыз",
+    reply: "Жауап беру",
+    threadEmpty: "Әзірге тақырып жоқ — біріншісін бастаңыз",
+    authRequired: "Тақырыптар жасау және жауап беру үшін кіріңіз",
+    reportReason: "Шағым себебі",
+    confirmDelete: "Жазбаны қайтарымсыз жою керек пе?",
+    unpin: "Бекітуді алу",
+    unlock: "Тақырыпты ашу",
+    threadLocked: "Тақырып жабық — жаңа жауаптар жоқ",
     report: "Шағым",
     save: "Бөбелге",
     saved: "Сақталды",
