@@ -68,6 +68,19 @@ type Dict = {
     confirmedLinks: string;
     probableLinks: string;
     graphLegend: string;
+    graphLead: string;
+    graphSelectNode: string;
+    connections: string;
+    linkedCases: string;
+    linkConfirmed: string;
+    linkProbable: string;
+    kindPerson: string;
+    kindOrg: string;
+    kindPlace: string;
+    kindEvent: string;
+    kindDocument: string;
+    kindInvestigation: string;
+    kindLocation: string;
     coordinates: string;
     locations: string;
     country: string;
@@ -218,6 +231,19 @@ const ru: Dict = {
     confirmedLinks: "Подтверждённые связи",
     probableLinks: "Предположительные связи",
     graphLegend: "Пунктир — предположение, сплошная — документированная связь",
+    graphLead: "Сущности платформы и связи между ними: люди, организации, места и документы. Цвет — тип узла, стиль линии — статус связи.",
+    graphSelectNode: "Выберите узел на схеме, чтобы увидеть его связи и связанные дела.",
+    connections: "Связей",
+    linkedCases: "Связанные дела",
+    linkConfirmed: "подтверждено",
+    linkProbable: "предположительно",
+    kindPerson: "Персона",
+    kindOrg: "Организация",
+    kindPlace: "Место",
+    kindEvent: "Событие",
+    kindDocument: "Документ",
+    kindInvestigation: "Расследование",
+    kindLocation: "Точка на карте",
     coordinates: "Координаты",
     locations: "Места",
     country: "Страна",
@@ -368,6 +394,19 @@ const en: Dict = {
     confirmedLinks: "Confirmed links",
     probableLinks: "Probable links",
     graphLegend: "Dashed — probable, solid — documented link",
+    graphLead: "Platform entities and their links: people, organizations, places and documents. Color is the node type, line style is the evidential status.",
+    graphSelectNode: "Select a node on the diagram to see its connections and related cases.",
+    connections: "Connections",
+    linkedCases: "Related cases",
+    linkConfirmed: "confirmed",
+    linkProbable: "probable",
+    kindPerson: "Person",
+    kindOrg: "Organization",
+    kindPlace: "Place",
+    kindEvent: "Event",
+    kindDocument: "Document",
+    kindInvestigation: "Investigation",
+    kindLocation: "Map point",
     coordinates: "Coordinates",
     locations: "Places",
     country: "Country",
@@ -518,6 +557,19 @@ const kk: Dict = {
     confirmedLinks: "Расталған байланыстар",
     probableLinks: "Болжамды байланыстар",
     graphLegend: "Үзік сызық — болжам, тұтас — құжатталған байланыс",
+    graphLead: "Платформа нысандары мен олардың байланыстары: адамдар, ұйымдар, орындар және құжаттар.",
+    graphSelectNode: "Байланыстары мен істерін көру үшін схемадан торап таңдаңыз.",
+    connections: "Байланыстар",
+    linkedCases: "Байланысты істер",
+    linkConfirmed: "расталды",
+    linkProbable: "болжамды",
+    kindPerson: "Тұлға",
+    kindOrg: "Ұйым",
+    kindPlace: "Орын",
+    kindEvent: "Оқиға",
+    kindDocument: "Құжат",
+    kindInvestigation: "Тергеу",
+    kindLocation: "Карта нүктесі",
     coordinates: "Координаттар",
     locations: "Орындар",
     country: "Ел",
