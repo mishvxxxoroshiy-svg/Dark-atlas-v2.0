@@ -9,7 +9,8 @@ export async function POST(request: Request) {
   const body = await request.json().catch(() => null);
   const threadId = typeof body?.threadId === "string" ? body.threadId : "";
   const replyId = typeof body?.replyId === "string" ? body.replyId : "";
-  const value = body?.value === "up" || body?.value === "down" ? body.value : null;
+  const value: "up" | "down" | null =
+    body?.value === "up" ? "up" : body?.value === "down" ? "down" : null;
 
   if (!value) return NextResponse.json({ error: "bad-value" }, { status: 400 });
 
