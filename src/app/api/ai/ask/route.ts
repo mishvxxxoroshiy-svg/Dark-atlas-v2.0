@@ -9,7 +9,6 @@ export async function POST(request: Request) {
 
   const result = await askAi(question, locale);
 
-  const entry = db().aiLog.at(-1);
   const logEntry = {
     id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
     at: new Date().toISOString(),
@@ -18,9 +17,6 @@ export async function POST(request: Request) {
     ok: result.ok,
   };
   db().aiLog.push(logEntry);
-  if (db().aiLog.length > 200) db().aiLog.splice(0, db().aiLog.length - 200);
-  save();
-  void entry;
 
   if (result.ok) {
     return NextResponse.json({ ok: true, provider: result.provider, answer: result.answer });
