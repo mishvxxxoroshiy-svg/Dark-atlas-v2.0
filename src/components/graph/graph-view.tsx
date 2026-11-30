@@ -6,7 +6,7 @@ import { Crosshair } from "lucide-react";
 import { GRAPH_ENTITIES, GRAPH_LINKS } from "@/lib/graph";
 import { INVESTIGATIONS } from "@/lib/investigations";
 import { pick } from "@/lib/types";
-import type { EntityKind, Locale } from "@/lib/types";
+import type { EntityKind } from "@/lib/types";
 import { useLocale } from "@/lib/locale-context";
 
 const W = 960;
@@ -269,5 +269,3 @@ export function GraphView() {
     </div>
   );
 }
-
-export type { Locale };
