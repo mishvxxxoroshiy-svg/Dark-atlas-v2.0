@@ -94,6 +94,9 @@ type Dict = {
     aiProvider: string;
     aiNoKeys: string;
     aiError: string;
+    aiConfigured: string;
+    aiNotConfigured: string;
+    aiBadQuestion: string;
     externalSearch: string;
     searchWikipedia: string;
     searchScholar: string;
@@ -257,6 +260,9 @@ const ru: Dict = {
     aiProvider: "Провайдер",
     aiNoKeys: "Ключи AI-провайдеров не настроены. Добавьте их в переменные окружения сервера (.env) — инструкция в AI-ДНЕВНИКЕ.",
     aiError: "Провайдер вернул ошибку. Попробуйте другого провайдера или повторите позже.",
+    aiConfigured: "Готов",
+    aiNotConfigured: "Нет ключа",
+    aiBadQuestion: "Уточните вопрос: от 4 до 2000 символов.",
     externalSearch: "Внешние источники",
     searchWikipedia: "Википедия",
     searchScholar: "Научные работы",
@@ -420,6 +426,9 @@ const en: Dict = {
     aiProvider: "Provider",
     aiNoKeys: "AI provider keys are not configured. Add them to server environment variables (.env) — see the AI journal.",
     aiError: "The provider returned an error. Try another provider or retry later.",
+    aiConfigured: "Ready",
+    aiNotConfigured: "No key",
+    aiBadQuestion: "Refine the question: 4 to 2000 characters.",
     externalSearch: "External sources",
     searchWikipedia: "Wikipedia",
     searchScholar: "Scholarly works",
@@ -583,6 +592,9 @@ const kk: Dict = {
     aiProvider: "Провайдер",
     aiNoKeys: "AI провайдер кілттері орнатылмаған. Оларды сервер орта айнымалыларына (.env) қосыңыз.",
     aiError: "Провайдер қате қайтарды. Басқа провайдерді таңдап көріңіз.",
+    aiConfigured: "Дайын",
+    aiNotConfigured: "Кілт жоқ",
+    aiBadQuestion: "Сұрақты нақтылаңыз: 4–2000 таңба.",
     externalSearch: "Сыртқы дереккөздер",
     searchWikipedia: "Уикипедия",
     searchScholar: "Ғылыми еңбектер",
