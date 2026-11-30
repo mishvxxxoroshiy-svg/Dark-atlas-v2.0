@@ -26,7 +26,6 @@ interface Props {
   canModerate: boolean;
   locked: boolean;
   pinned: boolean;
-  currentUserId: string | null;
 }
 
 export default function ThreadReplies({
@@ -36,7 +35,6 @@ export default function ThreadReplies({
   canModerate,
   locked,
   pinned,
-  currentUserId,
 }: Props) {
   const { locale, t } = useLocale();
   const d = dict(locale);
