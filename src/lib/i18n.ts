@@ -112,7 +112,8 @@ type Dict = {
     delete: string;
     pin: string;
     locked: string;
-    banned: string;    bannedNote: string;
+    banned: string;
+    bannedNote: string;
     memberSince: string;
     savedItems: string;
     nothingSaved: string;
