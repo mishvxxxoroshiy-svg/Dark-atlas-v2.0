@@ -3,7 +3,6 @@ import Link from "next/link";
 import { cookies } from "next/headers";
 import { Lock, MessageSquare, Pin, SmilePlus } from "lucide-react";
 import { currentUser } from "@/lib/auth";
-import { isAtLeast } from "@/lib/auth-types";
 import { CATEGORIES, getCategory } from "@/lib/categories";
 import { dict, normalizeLocale } from "@/lib/i18n";
 import { db } from "@/lib/store";
@@ -57,7 +56,7 @@ export default async function ForumPage() {
         ) : (
           <ul className="mt-4 divide-y divide-border/60 border border-border/60">
             {threads.map((thread) => {
-              const cat = getCategory(thread.categoryId);
+              const cat = getCategory(thread.categoryId as CategoryId);
               const up = thread.replies.reduce((acc, r) => acc + r.reactions.up, 0);
               return (
                 <li
