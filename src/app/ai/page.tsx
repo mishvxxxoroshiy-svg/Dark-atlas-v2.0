@@ -19,10 +19,10 @@ export default async function AiPage() {
       <p className="mt-2 max-w-2xl text-sm text-muted-foreground">{t.aiOfflineNote}</p>
 
       <AiPanel
+        locale={locale}
         labels={{
           askAi: t.askAi,
           askPlaceholder: t.askPlaceholder,
-          aiModules: t.aiModules,
           aiOfflineNote: t.aiOfflineNote,
           aiProvider: t.aiProvider,
           aiNoKeys: t.aiNoKeys,
