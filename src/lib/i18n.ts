@@ -59,6 +59,12 @@ type Dict = {
     role: string;
     backToArchive: string;
     backToInvestigations: string;
+    archiveLead: string;
+    countArticles: string;
+    casesLead: string;
+    caseActive: string;
+    caseCold: string;
+    caseResolved: string;
     confirmedLinks: string;
     probableLinks: string;
     graphLegend: string;
@@ -106,8 +112,7 @@ type Dict = {
     delete: string;
     pin: string;
     locked: string;
-    banned: string;
-    bannedNote: string;
+    banned: string;    bannedNote: string;
     memberSince: string;
     savedItems: string;
     nothingSaved: string;
