@@ -9,6 +9,7 @@ import { getCategory } from "@/lib/categories";
 import { dict, normalizeLocale } from "@/lib/i18n";
 import { db } from "@/lib/store";
 import { pick } from "@/lib/types";
+import type { CategoryId } from "@/lib/types";
 import ThreadReplies from "./thread-replies";
 
 interface Params {
@@ -31,7 +32,7 @@ export default async function ThreadPage({ params }: Params) {
   const thread = db().threads.find((x) => x.id === id);
   if (!thread) notFound();
 
-  const cat = getCategory(thread.categoryId);
+  const cat = getCategory(thread.categoryId as CategoryId);
   const canModerate = isAtLeast(user?.role, "moderator");
 
   return (
