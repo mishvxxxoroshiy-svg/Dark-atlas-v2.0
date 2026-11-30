@@ -7,6 +7,7 @@ import { CATEGORIES, getCategory } from "@/lib/categories";
 import { dict, normalizeLocale } from "@/lib/i18n";
 import { db } from "@/lib/store";
 import { pick } from "@/lib/types";
+import type { CategoryId } from "@/lib/types";
 import NewThreadForm from "./new-thread-form";
 
 export async function generateMetadata(): Promise<Metadata> {
