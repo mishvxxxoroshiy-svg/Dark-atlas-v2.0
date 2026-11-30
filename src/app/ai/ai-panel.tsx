@@ -14,7 +14,6 @@ interface ProviderInfo {
 interface Labels {
   askAi: string;
   askPlaceholder: string;
-  aiModules: string;
   aiOfflineNote: string;
   aiProvider: string;
   aiNoKeys: string;
@@ -25,7 +24,7 @@ interface Labels {
   loading: string;
 }
 
-export function AiPanel({ labels }: { labels: Labels }) {
+export function AiPanel({ labels, locale }: { labels: Labels; locale: string }) {
   const [providers, setProviders] = useState<ProviderInfo[] | null>(null);
   const [anyReady, setAnyReady] = useState(false);
   const [statusError, setStatusError] = useState(false);
@@ -58,7 +57,7 @@ export function AiPanel({ labels }: { labels: Labels }) {
       const res = await fetch("/api/ai/ask", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question: q }),
+        body: JSON.stringify({ question: q, locale }),
       });
       const data = (await res.json()) as {
         ok: boolean;
