@@ -1,8 +1,10 @@
+import type { LocalizedText } from "./types";
+
 export interface ExternalApi {
   name: string;
   url: string;
   license: string;
-  note: { ru: string; en: string };
+  note: LocalizedText;
 }
 
 /**
@@ -17,6 +19,7 @@ export const EXTERNAL_APIS: ExternalApi[] = [
     note: {
       ru: "Общие справочные статьи. Ссылки ведут на оригинал Википедии.",
       en: "General reference articles. Links point to the original Wikipedia page.",
+      kk: "Жалпы анықтама мақалалары. Сілтемелер Уикипедия түпнұсқасына апарады.",
     },
   },
   {
@@ -26,6 +29,7 @@ export const EXTERNAL_APIS: ExternalApi[] = [
     note: {
       ru: "Научные публикации: DOI, авторы, журналы. Метаданные открыты.",
       en: "Scholarly publishing metadata: DOIs, authors, journals.",
+      kk: "Ғылыми жарияланымдар: DOI, авторлар, журналдар. Метадеректер ашық.",
     },
   },
   {
@@ -35,6 +39,7 @@ export const EXTERNAL_APIS: ExternalApi[] = [
     note: {
       ru: "Индекс научных работ и связей между ними. Открытые данные.",
       en: "Index of scholarly works and their connections. Open data.",
+      kk: "Ғылыми еңбектер мен олардың байланыстарының индексі. Ашық деректер.",
     },
   },
   {
@@ -44,6 +49,7 @@ export const EXTERNAL_APIS: ExternalApi[] = [
     note: {
       ru: "Структурированные факты о людях, событиях и местах.",
       en: "Structured facts about people, events and places.",
+      kk: "Адамдар, оқиғалар мен орындар туралы құрылымдық фактілер.",
     },
   },
   {
@@ -53,6 +59,7 @@ export const EXTERNAL_APIS: ExternalApi[] = [
     note: {
       ru: "Свободные изображения; лицензия указывается для каждого файла.",
       en: "Free images; licence is specified per file.",
+      kk: "Еркін суреттер; лицензия әр файл үшін көрсетіледі.",
     },
   },
   {
@@ -62,6 +69,7 @@ export const EXTERNAL_APIS: ExternalApi[] = [
     note: {
       ru: "Оцифрованные документы и книги; права зависят от конкретного экземпляра.",
       en: "Digitized documents and books; rights depend on the item.",
+      kk: "Цифрланған құжаттар мен кітаптар; құқықтар данаға байланысты.",
     },
   },
 ];
