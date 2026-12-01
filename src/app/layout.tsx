@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Oswald, Roboto_Condensed, Roboto_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { cookies } from "next/headers";
 import { normalizeLocale } from "@/lib/i18n";
 import { LocaleProvider } from "@/lib/locale-context";
@@ -7,22 +7,25 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import "./globals.css";
 
-const display = Oswald({
-  subsets: ["latin", "cyrillic"],
-  weight: ["500", "600", "700"],
+const display = localFont({
+  src: "../fonts/Oswald-variable.ttf",
   variable: "--font-display",
+  weight: "200 700",
+  display: "swap",
 });
 
-const sans = Roboto_Condensed({
-  subsets: ["latin", "cyrillic"],
-  weight: ["300", "400", "700"],
+const sans = localFont({
+  src: "../fonts/RobotoCondensed-variable.ttf",
   variable: "--font-sans",
+  weight: "100 900",
+  display: "swap",
 });
 
-const mono = Roboto_Mono({
-  subsets: ["latin", "cyrillic"],
-  weight: ["400", "500"],
+const mono = localFont({
+  src: "../fonts/RobotoMono-variable.ttf",
   variable: "--font-mono",
+  weight: "100 700",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
