@@ -48,7 +48,7 @@ function computeLayout(): Map<string, Node> {
         const b = nodes[j];
         let dx = a.x - b.x;
         let dy = a.y - b.y;
-        let dist = Math.hypot(dx, dy) || 0.01;
+        const dist = Math.hypot(dx, dy) || 0.01;
         if (dist < 240) {
           const force = ((240 - dist) / dist) * 0.028 * cooling;
           dx *= force;
