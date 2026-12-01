@@ -9,7 +9,6 @@ import { publicationStatus } from "@/lib/publishing";
 import { ARTICLES } from "@/lib/articles";
 import { INVESTIGATIONS } from "@/lib/investigations";
 import { pick } from "@/lib/types";
-import type { PublicationStatus } from "@/lib/publishing";
 import { UsersAdmin } from "./users-admin";
 import { ContentAdmin } from "./content-admin";
 import { ForumAdmin } from "./forum-admin";
