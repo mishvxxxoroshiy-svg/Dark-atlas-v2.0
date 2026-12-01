@@ -84,32 +84,35 @@ export function SourcesExplorer({ labels }: { labels: Labels }) {
 
   useEffect(() => {
     const q = query.trim();
-    if (q.length < 3) {
-      setResults([]);
-      setError(false);
-      setLoading(false);
-      return;
-    }
-    setLoading(true);
     const controller = new AbortController();
-    const timer = setTimeout(async () => {
-      try {
-        const jobs: Promise<Result[]>[] = [];
-        if (tab !== "scholar") jobs.push(searchWikipedia(q));
-        if (tab !== "wiki") jobs.push(searchCrossref(q));
-        const settled = await Promise.allSettled(jobs);
-        if (controller.signal.aborted) return;
-        const ok = settled
-          .flatMap((s) => (s.status === "fulfilled" ? s.value : []))
-          .slice(0, 12);
-        setResults(ok);
-        setError(ok.length === 0 && settled.every((s) => s.status === "rejected"));
-      } catch {
-        if (!controller.signal.aborted) setError(true);
-      } finally {
-        if (!controller.signal.aborted) setLoading(false);
-      }
-    }, DEBOUNCE_MS);
+    const timer = setTimeout(
+      async () => {
+        if (q.length < 3) {
+          setResults([]);
+          setError(false);
+          setLoading(false);
+          return;
+        }
+        setLoading(true);
+        try {
+          const jobs: Promise<Result[]>[] = [];
+          if (tab !== "scholar") jobs.push(searchWikipedia(q));
+          if (tab !== "wiki") jobs.push(searchCrossref(q));
+          const settled = await Promise.allSettled(jobs);
+          if (controller.signal.aborted) return;
+          const ok = settled
+            .flatMap((s) => (s.status === "fulfilled" ? s.value : []))
+            .slice(0, 12);
+          setResults(ok);
+          setError(ok.length === 0 && settled.every((s) => s.status === "rejected"));
+        } catch {
+          if (!controller.signal.aborted) setError(true);
+        } finally {
+          if (!controller.signal.aborted) setLoading(false);
+        }
+      },
+      q.length < 3 ? 0 : DEBOUNCE_MS
+    );
     return () => {
       controller.abort();
       clearTimeout(timer);

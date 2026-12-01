@@ -115,6 +115,11 @@ type Dict = {
     openOriginal: string;
     license: string;
     adminPanel: string;
+    adminLead: string;
+    aiLog: string;
+    noAiLog: string;
+    banAction: string;
+    unbanAction: string;
     users: string;
     articlesAdmin: string;
     investigationsAdmin: string;
@@ -293,6 +298,12 @@ const ru: Dict = {
     openOriginal: "Открыть оригинал",
     license: "Лицензия",
     adminPanel: "Административная панель",
+    adminLead:
+      "Управление платформой: роли и блокировки пользователей, статусы публикаций, модерация форума и журнал обращений к AI.",
+    aiLog: "Журнал AI",
+    noAiLog: "Обращений к AI пока не было",
+    banAction: "Заблокировать",
+    unbanAction: "Разблокировать",
     users: "Пользователи",
     articlesAdmin: "Статьи",
     investigationsAdmin: "Расследования",
@@ -471,6 +482,12 @@ const en: Dict = {
     openOriginal: "Open original",
     license: "License",
     adminPanel: "Administration",
+    adminLead:
+      "Platform management: user roles and bans, publication statuses, forum moderation and the AI request journal.",
+    aiLog: "AI log",
+    noAiLog: "No AI requests yet",
+    banAction: "Ban",
+    unbanAction: "Unban",
     users: "Users",
     articlesAdmin: "Articles",
     investigationsAdmin: "Investigations",
@@ -649,6 +666,12 @@ const kk: Dict = {
     openOriginal: "Түпнұсқаны ашу",
     license: "Лицензия",
     adminPanel: "Әкімшілік панелі",
+    adminLead:
+      "Платформаны басқару: пайдаланушы рөлдері мен бұғаттаулар, жарияланым күйлері, форум модерациясы және AI сұраулар журналы.",
+    aiLog: "AI журналы",
+    noAiLog: "AI сұраулары әзірше жоқ",
+    banAction: "Бұғаттау",
+    unbanAction: "Бұғаттан шығару",
     users: "Пайдаланушылар",
     articlesAdmin: "Мақалалар",
     investigationsAdmin: "Тергеулер",

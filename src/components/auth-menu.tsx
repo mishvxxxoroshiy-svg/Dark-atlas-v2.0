@@ -46,6 +46,14 @@ export function AuthMenu() {
 
   return (
     <div className="flex items-center gap-2">
+      {user.role === "admin" && (
+        <Link
+          href="/admin"
+          className="flex h-9 items-center border border-primary/40 bg-primary/10 px-3 font-mono text-[10px] uppercase tracking-[0.16em] text-primary transition-colors hover:bg-primary/20"
+        >
+          {t.adminPanel}
+        </Link>
+      )}
       <Link
         href="/profile"
         className="flex h-9 items-center border border-border px-3 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-foreground"
