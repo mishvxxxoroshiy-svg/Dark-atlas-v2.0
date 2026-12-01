@@ -44,7 +44,7 @@ export default async function AdminPage() {
     );
   }
 
-  const data = (await import("@/lib/store")).db();
+  const data = db();
   const users = data.users.map(publicUser);
   const bannedCount = data.users.filter((u) => u.banned).length;
   const repliesCount = data.threads.reduce((acc, th) => acc + th.replies.length, 0);
