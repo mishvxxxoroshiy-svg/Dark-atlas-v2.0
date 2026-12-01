@@ -1,16 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { Loader2, ShieldBan, ShieldCheck } from "lucide-react";
 import { useLocale } from "@/lib/locale-context";
-import type { Role, SessionUser } from "@/lib/auth-types";
+import type { SessionUser } from "@/lib/auth-types";
 
-const ROLES: Role[] = ["member", "researcher", "editor", "moderator", "admin"];
+export type AdminUser = SessionUser & { banned: boolean };
 
-export function UsersAdmin({ users, selfId }: { users: SessionUser[]; selfId: string }) {
+export function UsersAdmin({ users, selfId }: { users: AdminUser[]; selfId: string }) {
   const { t } = useLocale();
-  const router = useRouter();
   const [busyId, setBusyId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -27,7 +25,7 @@ export function UsersAdmin({ users, selfId }: { users: SessionUser[]; selfId: st
         setError(t.error);
         return;
       }
-      router.refresh();
+      window.location.reload();
     } finally {
       setBusyId(null);
     }
@@ -42,7 +40,7 @@ export function UsersAdmin({ users, selfId }: { users: SessionUser[]; selfId: st
   }
 
   const selectCls =
-    "h-8 border border-input bg-card/60 px-2 font-mono text-[10px] uppercase tracking-[0.14em] text-foreground focus:outline-none focus:ring-1 focus:ring-ring";
+    "h-8 border border-input bg-card/60 px-2 font-mono text-[10px] uppercase tracking-[0.14em] text-foreground focus:outline-none focus:ring-1 focus:ring-ring disabled:opacity-50";
 
   return (
     <div>
@@ -63,20 +61,19 @@ export function UsersAdmin({ users, selfId }: { users: SessionUser[]; selfId: st
               <div className="min-w-40">
                 <p className="font-display text-sm font-medium tracking-wide text-foreground">
                   {u.username}
-                  {u.role === "admin" && (
-                    <span className="ml-2 font-mono text-[9px] uppercase tracking-[0.18em] text-primary">
-                      admin
+                  {self && (
+                    <span className="ml-2 font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">
+                      ·
                     </span>
                   )}
-                  {u.role !== "admin" && self && (
-                    <span className="ml-2 font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">
-                      you
+                  {u.banned && (
+                    <span className="ml-2 font-mono text-[9px] uppercase tracking-[0.18em] text-destructive">
+                      {t.banned}
                     </span>
                   )}
                 </p>
                 <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-                  {t.memberSince} {u.createdAt.slice(0, 10)}
-                  {u.role !== "admin" && self ? "" : ""}
+                  {t.role}: {u.role} · {t.memberSince} {u.createdAt.slice(0, 10)}
                 </p>
               </div>
 
@@ -88,33 +85,43 @@ export function UsersAdmin({ users, selfId }: { users: SessionUser[]; selfId: st
                   disabled={self || busy}
                   onChange={(e) => act(u.id, { action: "set-role", role: e.target.value })}
                 >
-                  {ROLES.map((r) => (
+                  {(["member", "researcher", "editor", "moderator", "admin"] as const).map((r) => (
                     <option key={r} value={r}>
                       {r}
                     </option>
                   ))}
                 </select>
-                {!self && (
-                  <button
-                    type="button"
-                    disabled={busy || u.role === "admin"}
-                    onClick={() => act(u.id, { action: u.role === "admin" ? "unban" : "ban" })}
-                    className={`flex h-8 items-center gap-1.5 border px-3 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
-                      false
-                        ? "border-emerald-600/50 text-emerald-500 hover:bg-emerald-600/10"
-                        : "border-destructive/50 text-destructive hover:bg-destructive/10"
-                    }`}
-                  >
-                    {busy ? (
-                      <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden />
-                    ) : false ? (
-                      <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
-                    ) : (
-                      <ShieldBan className="h-3.5 w-3.5" aria-hidden />
-                    )}
-                    {false ? t.unbanAction : t.banAction}
-                  </button>
-                )}
+                {!self &&
+                  (u.banned ? (
+                    <button
+                      type="button"
+                      disabled={busy}
+                      onClick={() => act(u.id, { action: "unban" })}
+                      className="flex h-8 items-center gap-1.5 border border-emerald-600/50 px-3 font-mono text-[10px] uppercase tracking-[0.14em] text-emerald-500 transition-colors hover:bg-emerald-600/10 disabled:cursor-not-allowed disabled:opacity-40"
+                    >
+                      {busy ? (
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden />
+                      ) : (
+                        <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
+                      )}
+                      {t.unbanAction}
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      disabled={busy || u.role === "admin"}
+                      onClick={() => act(u.id, { action: "ban" })}
+                      className="flex h-8 items-center gap-1.5 border border-destructive/50 px-3 font-mono text-[10px] uppercase tracking-[0.14em] text-destructive transition-colors hover:bg-destructive/10 disabled:cursor-not-allowed disabled:opacity-40"
+                      title={u.role === "admin" ? t.adminOnly : undefined}
+                    >
+                      {busy ? (
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden />
+                      ) : (
+                        <ShieldBan className="h-3.5 w-3.5" aria-hidden />
+                      )}
+                      {t.banAction}
+                    </button>
+                  ))}
               </div>
             </li>
           );
