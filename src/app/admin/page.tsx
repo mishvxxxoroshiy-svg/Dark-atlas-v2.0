@@ -45,7 +45,7 @@ export default async function AdminPage() {
   }
 
   const data = db();
-  const users = data.users.map(publicUser);
+  const users = data.users.map((u) => ({ ...publicUser(u), banned: Boolean(u.banned) }));
   const bannedCount = data.users.filter((u) => u.banned).length;
   const repliesCount = data.threads.reduce((acc, th) => acc + th.replies.length, 0);
   const reportsCount = data.threads.reduce(
