@@ -61,11 +61,6 @@ export function UsersAdmin({ users, selfId }: { users: AdminUser[]; selfId: stri
               <div className="min-w-40">
                 <p className="font-display text-sm font-medium tracking-wide text-foreground">
                   {u.username}
-                  {self && (
-                    <span className="ml-2 font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">
-                      ·
-                    </span>
-                  )}
                   {u.banned && (
                     <span className="ml-2 font-mono text-[9px] uppercase tracking-[0.18em] text-destructive">
                       {t.banned}
