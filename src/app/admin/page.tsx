@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 import { ShieldAlert, ShieldCheck } from "lucide-react";
 import { currentUser, isAdmin } from "@/lib/auth";
 import { dict, normalizeLocale } from "@/lib/i18n";
-import { publicUser } from "@/lib/store";
+import { db, publicUser } from "@/lib/store";
 import { publicationStatus } from "@/lib/publishing";
 import { ARTICLES } from "@/lib/articles";
 import { INVESTIGATIONS } from "@/lib/investigations";
