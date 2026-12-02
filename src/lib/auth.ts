@@ -1,6 +1,5 @@
-import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
+import { createHmac, randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
-import bcrypt from "bcryptjs";
 import { db, findUserById, findUserByName, publicUser, save } from "./store";
 import type { StoredUser } from "./store";
 import type { SessionUser } from "./auth-types";
@@ -29,6 +28,24 @@ function verifyToken(token: string): string | null {
     return null;
   }
   return parts[0];
+}
+
+// scrypt from node:crypto instead of bcryptjs: no external dependency, so the
+// preview runtime cannot lose the module. Format: scrypt:<salt-hex>:<hash-hex>.
+function hashPassword(password: string): string {
+  const salt = randomBytes(16).toString("hex");
+  const hash = scryptSync(password, salt, 64).toString("hex");
+  return `scrypt:${salt}:${hash}`;
+}
+
+function verifyPassword(password: string, stored: string): boolean {
+  const parts = stored.split(":");
+  if (parts.length !== 3 || parts[0] !== "scrypt") return false;
+  const [, salt, hashHex] = parts;
+  const expected = Buffer.from(hashHex, "hex");
+  if (expected.length === 0) return false;
+  const actual = scryptSync(password, salt, expected.length);
+  return timingSafeEqual(actual, expected);
 }
 
 export async function currentUser(): Promise<SessionUser | null> {
@@ -72,7 +89,7 @@ export async function registerUser(
   const user: StoredUser = {
     id: `u-${randomBytes(6).toString("hex")}`,
     username: name,
-    passwordHash: await bcrypt.hash(password, 10),
+    passwordHash: hashPassword(password),
     role: first ? "admin" : "member",
     createdAt: new Date().toISOString(),
     banned: false,
@@ -88,8 +105,7 @@ export async function verifyLogin(
 ): Promise<SessionUser | null> {
   const user = findUserByName(username);
   if (!user || user.banned) return null;
-  const ok = await bcrypt.compare(password, user.passwordHash);
-  return ok ? publicUser(user) : null;
+  return verifyPassword(password, user.passwordHash) ? publicUser(user) : null;
 }
 
 export function isAdmin(user: SessionUser | null): boolean {
