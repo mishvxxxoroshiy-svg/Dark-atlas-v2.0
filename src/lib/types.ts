@@ -45,6 +45,41 @@ export interface SourceRef {
   license?: string;
 }
 
+/* ── CMS building blocks ─────────────────────────────────────────────────── */
+
+export type EditorBlock =
+  | { id: string; kind: "p" | "h" | "quote"; text: LocalizedText }
+  | { id: string; kind: "list"; items: LocalizedText[] }
+  | { id: string; kind: "table"; head: string[]; rows: string[][] }
+  | {
+      id: string;
+      kind: "image";
+      src: string;
+      alt?: string;
+      caption?: LocalizedText;
+      credit?: string;
+      license?: string;
+      originUrl?: string;
+    };
+
+export interface MediaRef {
+  src: string;
+  thumb?: string;
+  alt?: string;
+  caption?: LocalizedText;
+  credit?: string;
+  license?: string;
+  originUrl?: string;
+}
+
+export interface InvestigationExtras {
+  documents?: LocalizedText[];
+  testimonies?: LocalizedText[];
+  science?: LocalizedText[];
+  hypotheses?: LocalizedText[];
+  conclusion?: LocalizedText[];
+}
+
 export interface MapLocation {
   id: string;
   category: CategoryId;
