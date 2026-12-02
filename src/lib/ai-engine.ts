@@ -45,17 +45,17 @@ export const AI_PROVIDERS: AiProvider[] = [
   {
     id: "gemini",
     name: "Google Gemini",
-    model: "gemini-2.0-flash",
+    model: "gemini-flash-latest",
     docsUrl: "https://ai.google.dev/pricing",
     envKeys: ["GEMINI_API_KEY"],
     run: async (question, langName) => {
       const key = process.env.GEMINI_API_KEY;
       if (!key) throw new Error("no-key");
       const data = (await fetchJson(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(key)}`,
+        "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent",
         {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", "X-goog-api-key": key },
           body: JSON.stringify({
             contents: [{ parts: [{ text: question }] }],
             systemInstruction: { parts: [{ text: SYSTEM_PROMPT(langName) }] },
