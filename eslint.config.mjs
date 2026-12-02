@@ -8,6 +8,8 @@ const eslintConfig = [
     ignores: [
       "node_modules/**/*",
       ".bun/**/*",
+      ".cache/**/*",
+      ".agent-runtime/**/*",
       ".next/**/*",
       "out/**/*",
       "dist/**/*",
