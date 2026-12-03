@@ -1,0 +1,28 @@
+# VANTA website presence — implementation checkpoint
+
+Date: 2026-12-03
+Branch: `dev`
+
+## Delivered
+
+- Added `VantaPresence` as a client-side component mounted from the root layout, so it remains available across the site's routes.
+- Added a compact floating presence control and an expandable identity panel.
+- Added responsive positioning for mobile and desktop, reduced-motion handling, keyboard-operable native buttons, and accessible labels.
+- Added a portrait slot at `public/vanta/portrait.webp`.
+- Added a deliberate offline boundary: the panel does not pretend that the web conversation API is already live and does not expose model credentials or private Telegram data.
+
+## Canonical portrait requirement
+
+Place the exact approved 2026-12-03 canonical portrait at:
+
+`public/vanta/portrait.webp`
+
+Do not generate a replacement face. The visual identity specification is in the VANTA-BOT repository at `docs/CANONICAL_IDENTITY.md`; the approved image hash recorded there is the integrity reference. The original image binary is not currently present in this website repository, so the UI currently displays its neutral fallback until the canonical asset is added.
+
+## Not yet connected
+
+The live conversation transport is intentionally not enabled. VANTA-BOT's `docs/WEB_SERVICE_API_CONTRACT.md` defines the server-to-server identity and message boundary. The website must not call the VANTA model provider from the browser, accept a browser-supplied Telegram ID, or merge private VANTA memory into the DARK ATLAS research engine.
+
+## Verification
+
+Source changes are committed to `dev`. A production build, browser/mobile visual check, and authenticated end-to-end conversation test have not been run from this GitHub-only editing session. Do not describe the character as live-chat-enabled until the API release gates pass.
