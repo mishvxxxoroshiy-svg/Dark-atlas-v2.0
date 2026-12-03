@@ -9,6 +9,9 @@ Branch: `dev`
 - Added a compact floating presence control and an expandable identity panel.
 - Added responsive positioning for mobile and desktop, reduced-motion handling, keyboard-operable native buttons, and accessible labels.
 - Added a portrait slot at `public/vanta/portrait.webp`.
+- Added the dedicated, localized `/vanta` character-space page with an ambient visual shell and explicit privacy/system boundaries.
+- Added a localized entry link from the persistent presence panel.
+- Added a GitHub Actions workflow to run lint, TypeScript checks, and a production build on pushes and pull requests to `dev` and `main`.
 - Added a deliberate offline boundary: the panel does not pretend that the web conversation API is already live and does not expose model credentials or private Telegram data.
 
 ## Canonical portrait requirement
@@ -25,4 +28,4 @@ The live conversation transport is intentionally not enabled. VANTA-BOT's `docs/
 
 ## Verification
 
-Source changes are committed to `dev`. A production build, browser/mobile visual check, and authenticated end-to-end conversation test have not been run from this GitHub-only editing session. Do not describe the character as live-chat-enabled until the API release gates pass.
+Source changes are committed to `dev`. The new GitHub Actions workflow has been committed, but no workflow run is visible yet. A production build, browser/mobile visual check, and authenticated end-to-end conversation test have not been run from this GitHub-only editing session. Do not describe the character as live-chat-enabled until the API release gates pass.
