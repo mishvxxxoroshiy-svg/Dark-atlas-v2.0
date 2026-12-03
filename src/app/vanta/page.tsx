@@ -13,7 +13,7 @@ const copy = {
     title: "VANTA",
     lead: "Не помощник исследовательского движка. Не декоративный чат-виджет. Отдельная личность со своей историей, характером и меняющимися интересами.",
     state: "Визуальное присутствие",
-    stateNote: "Интерфейс готовится. Канонический портрет будет подключён без подмены внешности.",
+    stateNote: "Канонический образ VANTA оживает через едва заметные движения взгляда, моргание и мимику.",
     core: "Одна Ванта. Два интерфейса.",
     coreText: "Telegram и DARK ATLAS обращаются к одному Character Core. Это не две копии и не два независимых характера.",
     privacy: "Границы памяти",
@@ -29,7 +29,7 @@ const copy = {
     title: "VANTA",
     lead: "Not the research engine's assistant. Not a decorative chat widget. A distinct character with her own history, evolving personality and changing interests.",
     state: "Visual presence",
-    stateNote: "The interface is being prepared. The canonical portrait will be connected without replacing her identity.",
+    stateNote: "VANTA’s canonical portrait comes alive through subtle gaze shifts, blinking and expression.",
     core: "One VANTA. Two interfaces.",
     coreText: "Telegram and DARK ATLAS connect to the same Character Core. They are not separate copies or personalities.",
     privacy: "Memory boundaries",
@@ -45,7 +45,7 @@ const copy = {
     title: "VANTA",
     lead: "Зерттеу жүйесінің көмекшісі де, сәндік чат та емес. Өз тарихы, мінезі және өзгеріп отыратын қызығушылықтары бар жеке тұлға.",
     state: "Көрнекі қатысу",
-    stateNote: "Интерфейс дайындалуда. Канондық портрет сыртқы келбеті өзгертілмей қосылады.",
+    stateNote: "VANTA-ның канондық портреті көзқарас, жыпылықтау және мимиканың нәзік қимылдары арқылы жанданады.",
     core: "Бір VANTA. Екі интерфейс.",
     coreText: "Telegram мен DARK ATLAS бір Character Core жүйесіне қосылады. Бұлар бөлек көшірмелер немесе мінездер емес.",
     privacy: "Жад шекаралары",
@@ -87,9 +87,9 @@ export default async function VantaPage() {
           <div className="vanta-hero-portrait corner-frame">
             <div className="vanta-hero-orbit vanta-orbit-one" />
             <div className="vanta-hero-orbit vanta-orbit-two" />
-            <div className="vanta-hero-silhouette" aria-label={t.stateNote}>
-              <span>V</span>
-              <small>CANONICAL IDENTITY ASSET PENDING</small>
+            <div className="vanta-hero-image" aria-label={t.stateNote}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/vanta/presence.gif" alt="VANTA — канонический анимированный портрет" />
             </div>
             <div className="vanta-hero-caption">
               <span>VANTA / 001</span>
