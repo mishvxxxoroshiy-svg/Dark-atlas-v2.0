@@ -60,7 +60,7 @@ export default async function RootLayout({
             <SiteHeader />
             <main className="flex-1">{children}</main>
             <SiteFooter />
-            <VantaPresence />
+            <VantaPresence linkLabel={locale === "en" ? "Open VANTA space" : locale === "kk" ? "VANTA кеңістігін ашу" : "Открыть пространство VANTA"} />
           </div>
         </LocaleProvider>
       </body>
