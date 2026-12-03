@@ -137,3 +137,81 @@
     scrollbar-width: none;
   }
 }
+
+
+/* VANTA — persistent character presence */
+.vanta-root {
+  position: fixed;
+  z-index: 70;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  pointer-events: none;
+}
+.vanta-root button { pointer-events: auto; }
+.vanta-dock { display: flex; align-items: flex-end; gap: 12px; }
+.vanta-caption {
+  display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px;
+  padding: 8px 10px; border: 1px solid hsl(var(--border));
+  background: hsl(var(--background) / .88); backdrop-filter: blur(14px);
+  box-shadow: 0 8px 30px #0008;
+}
+.vanta-caption-name { font: 600 11px var(--font-display); letter-spacing: .24em; }
+.vanta-caption-state { color: hsl(var(--muted-foreground)); font: 8px var(--font-mono); letter-spacing: .12em; }
+.vanta-portrait-button {
+  position: relative; width: 104px; height: 126px; overflow: hidden;
+  border: 1px solid hsl(var(--primary) / .65); background: #090a0d;
+  box-shadow: 0 0 0 4px hsl(var(--background) / .72), 0 12px 42px #000b;
+  isolation: isolate; cursor: pointer; transition: border-color .25s, transform .25s;
+}
+.vanta-portrait-button:hover { border-color: hsl(var(--primary)); transform: translateY(-3px); }
+.vanta-portrait-image { object-fit: cover; object-position: 50% 24%; transition: transform 8s ease; }
+.vanta-portrait-button:not(.motion-reduced) .vanta-portrait-image { animation: vanta-presence-breathe 9s ease-in-out infinite alternate; }
+.vanta-portrait-glow {
+  position: absolute; z-index: 2; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, transparent 52%, #08090ddd 100%), linear-gradient(110deg, #8d9dbb10, transparent 42%);
+}
+.vanta-presence-indicator {
+  position: absolute; z-index: 3; top: 9px; right: 9px; width: 6px; height: 6px;
+  border-radius: 50%; background: #b8a8a0; box-shadow: 0 0 10px #c6b5aa88;
+}
+.vanta-open-icon {
+  position: absolute; z-index: 4; right: 8px; bottom: 8px; display: grid; place-items: center;
+  width: 27px; height: 27px; border: 1px solid #ffffff40; background: #090a0dcc; color: #f0ece8;
+}
+.vanta-panel {
+  pointer-events: auto; width: min(360px, calc(100vw - 28px)); overflow: hidden;
+  border: 1px solid hsl(var(--border)); background: hsl(var(--background) / .97);
+  box-shadow: 0 22px 80px #000c; backdrop-filter: blur(22px);
+  animation: vanta-panel-in .22s ease-out;
+}
+.vanta-panel-header {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 13px 15px; border-bottom: 1px solid hsl(var(--border));
+  background: linear-gradient(100deg, hsl(var(--card)), hsl(var(--background)));
+}
+.vanta-panel-avatar { position: relative; width: 42px; height: 42px; overflow: hidden; border: 1px solid hsl(var(--primary) / .55); }
+.vanta-panel-avatar img { object-fit: cover; object-position: 50% 22%; }
+.vanta-icon-button { display: grid; width: 30px; height: 30px; place-items: center; color: hsl(var(--muted-foreground)); }
+.vanta-icon-button:hover { color: hsl(var(--foreground)); }
+.vanta-conversation { min-height: 174px; padding: 20px 17px; }
+.vanta-system-note { color: hsl(var(--primary)); font: 9px var(--font-mono); letter-spacing: .14em; }
+.vanta-greeting { margin-top: 17px; margin-bottom: 9px; font: 500 18px/1.35 var(--font-display); letter-spacing: .02em; }
+.vanta-composer { display: flex; gap: 8px; padding: 12px 14px; border-top: 1px solid hsl(var(--border)); }
+.vanta-composer input { min-width: 0; flex: 1; background: transparent; color: hsl(var(--muted-foreground)); font-size: 12px; outline: none; }
+.vanta-composer button { display: grid; width: 32px; height: 32px; place-items: center; border: 1px solid hsl(var(--border)); color: hsl(var(--muted-foreground)); }
+.vanta-composer button:disabled { opacity: .35; cursor: not-allowed; }
+@keyframes vanta-presence-breathe { from { transform: scale(1.015) translateY(0); } to { transform: scale(1.055) translateY(-2px); } }
+@keyframes vanta-panel-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 640px) {
+  .vanta-root { right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); }
+  .vanta-portrait-button { width: 82px; height: 102px; }
+  .vanta-caption { padding: 7px 8px; }
+  .vanta-caption-state { font-size: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vanta-portrait-image, .vanta-panel { animation: none !important; transition: none !important; }
+}
