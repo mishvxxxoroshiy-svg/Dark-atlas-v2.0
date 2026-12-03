@@ -137,3 +137,137 @@
     scrollbar-width: none;
   }
 }
+
+
+/* VANTA — persistent visual presence */
+.vanta-presence {
+  position: fixed;
+  z-index: 70;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  font-family: var(--font-sans), sans-serif;
+}
+.vanta-trigger {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 58px;
+  padding: 7px 13px 7px 7px;
+  overflow: hidden;
+  border: 1px solid hsl(210 25% 85% / .15);
+  background: linear-gradient(135deg, hsl(220 18% 10% / .97), hsl(220 18% 5% / .97));
+  color: #f4f5f7;
+  box-shadow: 0 12px 40px #0009, 0 0 24px hsl(352 58% 39% / .12);
+  backdrop-filter: blur(16px);
+  transition: border-color .25s, transform .25s, box-shadow .25s;
+}
+.vanta-trigger:hover, .vanta-trigger-open {
+  border-color: hsl(352 58% 50% / .65);
+  box-shadow: 0 12px 44px #000b, 0 0 28px hsl(352 58% 39% / .2);
+  transform: translateY(-2px);
+}
+.vanta-avatar {
+  position: relative;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid hsl(352 58% 50% / .55);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 30%, #56515a, #17191e 68%);
+  color: #e9dce0;
+  font-family: var(--font-display), sans-serif;
+  font-size: 20px;
+}
+.vanta-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 28%;
+}
+.vanta-trigger-copy { display: grid; gap: 3px; text-align: left; }
+.vanta-trigger-copy strong {
+  font-family: var(--font-display), sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .2em;
+}
+.vanta-trigger-copy small {
+  color: hsl(210 15% 62%);
+  font-family: var(--font-mono), monospace;
+  font-size: 8px;
+  letter-spacing: .16em;
+}
+.vanta-trigger-icon { display: grid; place-items: center; margin-left: 7px; color: hsl(352 58% 65%); }
+.vanta-pulse {
+  position: absolute;
+  inset: 0;
+  border: 1px solid hsl(352 58% 55% / .25);
+  pointer-events: none;
+  animation: vanta-breathe 3.8s ease-in-out infinite;
+}
+.vanta-panel {
+  width: min(360px, calc(100vw - 28px));
+  overflow: hidden;
+  border: 1px solid hsl(210 25% 85% / .14);
+  background: linear-gradient(155deg, #14171d 0%, #090b0f 75%);
+  box-shadow: 0 24px 80px #000c, 0 0 36px hsl(352 58% 39% / .1);
+  animation: vanta-panel-in .24s ease-out both;
+}
+.vanta-avatar-small { width: 34px; height: 34px; font-size: 16px; }
+.vanta-panel-body { padding: 16px; }
+.vanta-portrait-stage {
+  position: relative;
+  display: grid;
+  height: 210px;
+  overflow: hidden;
+  place-items: center;
+  border: 1px solid hsl(210 25% 85% / .1);
+  background: radial-gradient(ellipse at 50% 35%, #36323a, #111318 68%);
+}
+.vanta-portrait-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  animation: vanta-breathe-image 7s ease-in-out infinite;
+}
+.vanta-portrait-fallback { display: grid; gap: 8px; justify-items: center; color: #cbbbc0; }
+.vanta-portrait-fallback span { font-family: var(--font-display), sans-serif; font-size: 72px; opacity: .7; }
+.vanta-portrait-fallback small { font: 9px var(--font-mono), monospace; letter-spacing: .18em; color: #8e8790; }
+.vanta-scanline {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .22;
+  background: repeating-linear-gradient(0deg, transparent 0 3px, #fff 4px, transparent 5px);
+  mix-blend-mode: soft-light;
+}
+@keyframes vanta-breathe {
+  0%, 100% { opacity: .18; }
+  50% { opacity: .72; }
+}
+@keyframes vanta-breathe-image {
+  0%, 100% { transform: scale(1); filter: saturate(.92); }
+  50% { transform: scale(1.018); filter: saturate(1.04); }
+}
+@keyframes vanta-panel-in {
+  from { opacity: 0; transform: translateY(9px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vanta-pulse, .vanta-portrait-stage img { animation: none; }
+  .vanta-panel { animation: none; }
+}
+@media (max-width: 480px) {
+  .vanta-presence { right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); }
+  .vanta-trigger { min-height: 54px; }
+  .vanta-portrait-stage { height: 190px; }
+}
