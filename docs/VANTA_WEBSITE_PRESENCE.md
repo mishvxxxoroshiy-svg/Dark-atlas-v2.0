@@ -8,7 +8,7 @@ Branch: `dev`
 - Added `VantaPresence` as a client-side component mounted from the root layout, so it remains available across the site's routes.
 - Added a compact floating presence control and an expandable identity panel.
 - Added responsive positioning for mobile and desktop, reduced-motion handling, keyboard-operable native buttons, and accessible labels.
-- Added a portrait slot at `public/vanta/portrait.webp`.
+- Added a portrait slot at `public/vanta/presence.gif`.
 - Added the dedicated, localized `/vanta` character-space page with an ambient visual shell and explicit privacy/system boundaries.
 - Added a localized entry link from the persistent presence panel.
 - Added a GitHub Actions workflow to run lint, TypeScript checks, and a production build on pushes and pull requests to `dev` and `main`.
@@ -20,7 +20,7 @@ Place the exact approved 2026-12-03 canonical portrait at:
 
 `public/vanta/portrait.webp`
 
-Do not generate a replacement face. The visual identity specification is in the VANTA-BOT repository at `docs/CANONICAL_IDENTITY.md`; the approved image hash recorded there is the integrity reference. The original image binary is not currently present in this website repository, so the UI currently displays its neutral fallback until the canonical asset is added.
+Do not generate a replacement face. The visual identity specification is in the VANTA-BOT repository at `docs/CANONICAL_IDENTITY.md`; the approved image hash recorded there is the integrity reference. The animated GIF asset is prepared separately and must be placed at this path in the website repository before deployment. The site code now points to this exact canonical animation asset.
 
 ## Not yet connected
 
