@@ -5,6 +5,7 @@ import { normalizeLocale } from "@/lib/i18n";
 import { LocaleProvider } from "@/lib/locale-context";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { VantaPresence } from "@/components/vanta/vanta-presence";
 import "./globals.css";
 
 const display = localFont({
@@ -59,6 +60,7 @@ export default async function RootLayout({
             <SiteHeader />
             <main className="flex-1">{children}</main>
             <SiteFooter />
+            <VantaPresence />
           </div>
         </LocaleProvider>
       </body>
