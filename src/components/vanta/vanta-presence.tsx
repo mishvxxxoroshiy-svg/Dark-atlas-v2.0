@@ -17,7 +17,7 @@ export function VantaPresence({ linkLabel }: { linkLabel: string }) {
               {!portraitFailed ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
-                  src="/vanta/portrait.webp"
+                  src="/vanta/presence.gif"
                   alt="Портрет VANTA"
                   onError={() => setPortraitFailed(true)}
                 />
@@ -46,7 +46,7 @@ export function VantaPresence({ linkLabel }: { linkLabel: string }) {
               {!portraitFailed ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
-                  src="/vanta/portrait.webp"
+                  src="/vanta/presence.gif"
                   alt="VANTA — утверждённый образ"
                   onError={() => setPortraitFailed(true)}
                 />
@@ -96,7 +96,7 @@ export function VantaPresence({ linkLabel }: { linkLabel: string }) {
           {!portraitFailed ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
-              src="/vanta/portrait.webp"
+              src="/vanta/presence.gif"
               alt=""
               onError={() => setPortraitFailed(true)}
             />
