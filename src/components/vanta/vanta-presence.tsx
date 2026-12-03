@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { MessageCircle, Minus, X } from "lucide-react";
 
-export function VantaPresence() {
+export function VantaPresence({ linkLabel }: { linkLabel: string }) {
   const [open, setOpen] = useState(false);
   const [portraitFailed, setPortraitFailed] = useState(false);
 
@@ -73,7 +73,7 @@ export function VantaPresence() {
           </div>
           <div className="px-4 pb-4">
             <Link href="/vanta" className="block border border-primary/35 bg-primary/10 px-3 py-2 text-center font-mono text-[9px] uppercase tracking-[0.16em] text-white/80 transition hover:bg-primary/20 hover:text-white">
-              Открыть пространство VANTA →
+              {linkLabel} →
             </Link>
           </div>
           <footer className="border-t border-white/10 px-4 py-3">
